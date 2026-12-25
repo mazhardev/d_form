@@ -178,7 +178,8 @@ function shippingFor(p) {
   if (typeof p.courierCharge !== "number") return null;
   return {
     "@type": "OfferShippingDetails",
-    shippingRate: { "@type": "MonetaryAmount", value: p.courierCharge, currency: "PKR" },
+    // maxValue: courier charges differ by city, this is the most it costs (Okara city delivery is free).
+    shippingRate: { "@type": "MonetaryAmount", maxValue: p.courierCharge, currency: "PKR" },
     shippingDestination: { "@type": "DefinedRegion", addressCountry: "PK" },
     deliveryTime: { "@type": "ShippingDeliveryTime", handlingTime: days(SHIPPING.courierHandlingDays), transitTime: days(SHIPPING.courierTransitDays) },
   };
