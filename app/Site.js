@@ -189,7 +189,10 @@ function returnPolicyFor(p) {
   const r = RETURNS[p.policy];
   if (!r) return null;
   return r.days > 0
-    ? { "@type": "MerchantReturnPolicy", applicableCountry: "PK", returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow", merchantReturnDays: r.days }
+    ? {
+        "@type": "MerchantReturnPolicy", applicableCountry: "PK", returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow", merchantReturnDays: r.days,
+        ...(r.freeReturn && { returnFees: "https://schema.org/FreeReturn" }),
+      }
     : { "@type": "MerchantReturnPolicy", applicableCountry: "PK", returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted" };
 }
 
