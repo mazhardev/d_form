@@ -113,6 +113,15 @@ const ART = {
 };
 
 function ArtImage({ item, name, photoLabel }) {
+  if (item.images?.length > 1) {
+    return (
+      <div className="img-pair">
+        {item.images.map((im) => (
+          <img key={im.src} src={asset(im.src)} alt={im.alt || name} loading="lazy" width="300" height="450" />
+        ))}
+      </div>
+    );
+  }
   if (item.image) {
     return (
       <>
