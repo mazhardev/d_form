@@ -421,6 +421,9 @@ h1, h2, h3 { margin: 0; line-height: 1.1; letter-spacing: -0.02em; font-weight: 
 .herd-img img { width: 100%; height: 100%; object-fit: cover; }
 .img-pair { display: flex; gap: 3px; width: 100%; height: 100%; background: var(--surface); }
 .img-pair img { flex: 1 1 0; min-width: 0; width: 50%; height: 100%; object-fit: cover; }
+.herd-img .img-pair img { width: 50%; }
+.dairy-img .img-pair { flex-direction: column; }
+.dairy-img .img-pair img { width: 100%; height: 50%; }
 .art-placeholder {
   width: 100%; height: 100%; display: grid; place-items: center; color: var(--ghee-deep);
   background:
