@@ -53,7 +53,7 @@ export default function Page() {
 
         <h2>Delivery, courier and bulk</h2>
         <ul>
-          <li><strong>In Okara:</strong> pay cash on delivery.</li>
+          <li><strong>In Okara:</strong> free delivery, usually the same day; pay cash on delivery.</li>
           <li><strong>Other cities:</strong> we <Link href="/desi-ghee/">courier Pakistan-wide</Link>; the courier charge is added and confirmed on WhatsApp first.</li>
           <li><strong>Bulk & events:</strong> message us for a quote on larger quantities.</li>
         </ul>

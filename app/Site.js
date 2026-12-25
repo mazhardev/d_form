@@ -1,4 +1,4 @@
-import { BUSINESS, PRODUCTS, HERD, DAIRY_ITEMS, SOCIAL, asset, formatPKR, waLink, mapsLink, SITE_URL } from "@/lib/config";
+import { BUSINESS, PRODUCTS, HERD, DAIRY_ITEMS, SOCIAL, SHIPPING, RETURNS, asset, formatPKR, waLink, mapsLink, SITE_URL } from "@/lib/config";
 import { STR, localeByCode } from "@/lib/i18n";
 import ProcessVideo from "./ProcessVideo";
 import ThemeToggle from "./ThemeToggle";
@@ -170,6 +170,28 @@ const SOCIAL_LINKS = [
   { key: "youtube", label: "YouTube", href: SOCIAL.youtube, icon: SOCIAL_BRAND.youtube },
 ].filter((s) => s.href);
 
+const days = ([min, max]) => ({ "@type": "QuantitativeValue", minValue: min, maxValue: max, unitCode: "DAY" });
+
+// Google reads shipping for a whole country only (Pakistan here), so a pack gets shipping data
+// only when its courier charge to other cities is known. Okara-only items get none.
+function shippingFor(p) {
+  if (typeof p.courierCharge !== "number") return null;
+  return {
+    "@type": "OfferShippingDetails",
+    shippingRate: { "@type": "MonetaryAmount", value: p.courierCharge, currency: "PKR" },
+    shippingDestination: { "@type": "DefinedRegion", addressCountry: "PK" },
+    deliveryTime: { "@type": "ShippingDeliveryTime", handlingTime: days(SHIPPING.courierHandlingDays), transitTime: days(SHIPPING.courierTransitDays) },
+  };
+}
+
+function returnPolicyFor(p) {
+  const r = RETURNS[p.policy];
+  if (!r) return null;
+  return r.days > 0
+    ? { "@type": "MerchantReturnPolicy", applicableCountry: "PK", returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow", merchantReturnDays: r.days }
+    : { "@type": "MerchantReturnPolicy", applicableCountry: "PK", returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted" };
+}
+
 export default function Site({ locale = "en" }) {
   const t = STR[locale] || STR.en;
   const { dir, htmlLang } = localeByCode(locale);
@@ -208,7 +230,13 @@ export default function Site({ locale = "en" }) {
       ...PRODUCTS.map((p) => ({
         "@type": "Product", name: `${t.products[p.id].name} ${t.products[p.id].size}`, description: t.products[p.id].note,
         image: `${SITE_URL}${p.image.replace(/^\//, "")}`, brand: { "@type": "Brand", name: BUSINESS.name },
-        ...(typeof p.price === "number" && { offers: { "@type": "Offer", price: p.price, priceCurrency: "PKR", availability: "https://schema.org/InStock", seller: { "@id": `${SITE_URL}#business` } } }),
+        ...(typeof p.price === "number" && {
+          offers: {
+            "@type": "Offer", price: p.price, priceCurrency: "PKR", availability: "https://schema.org/InStock", seller: { "@id": `${SITE_URL}#business` },
+            ...(shippingFor(p) && { shippingDetails: shippingFor(p) }),
+            ...(returnPolicyFor(p) && { hasMerchantReturnPolicy: returnPolicyFor(p) }),
+          },
+        }),
       })),
     ],
   };
