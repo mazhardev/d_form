@@ -45,7 +45,8 @@ export default function Page() {
         <h2>Ordering makhan</h2>
         <p>
           Makhan is made to order and best used fresh, so we confirm the quantity and timing with
-          you. In Okara you pay cash on delivery. Add it from the{" "}
+          you. In Okara delivery is free and you pay cash on delivery; we also courier makhan anywhere
+          in Pakistan. Add it from the{" "}
           <Link href="/#shop">shop</Link>, or message us on WhatsApp. We also supply{" "}
           <Link href="/doodh-dahi-okara/">khalis doodh and dahi</Link> across the city.
         </p>
